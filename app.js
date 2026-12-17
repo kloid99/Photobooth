@@ -117,6 +117,7 @@
     demoCanvas: document.getElementById('demo-canvas'),
     flashOverlay: document.getElementById('flash-overlay'),
     countdownOverlay: document.getElementById('countdown-overlay'),
+    countdownBadge: document.querySelector('#countdown-overlay .countdown-badge'),
     countdownNum: document.getElementById('countdown-num'),
     countdownSub: document.getElementById('countdown-sub'),
     readyOverlay: document.getElementById('ready-overlay'),
@@ -686,8 +687,13 @@
       const slot = document.createElement('div');
       const isFilled = Boolean(state.photos[i]);
       const isCurrent = i === state.photos.length && state.photos.length < TOTAL_SHOTS;
+      const isJustShot = isFilled && i === state.photos.length - 1;
 
-      slot.className = 'film-thumb-slot' + (isFilled ? ' is-filled' : '') + (isCurrent ? ' is-current' : '');
+      slot.className =
+        'film-thumb-slot' +
+        (isFilled ? ' is-filled' : '') +
+        (isCurrent ? ' is-current' : '') +
+        (isJustShot ? ' is-just-shot' : '');
 
       if (isFilled) {
         const img = document.createElement('img');
@@ -727,6 +733,7 @@
     state.isShooting = false;
     state.isPaused = false;
     el.countdownOverlay.classList.add('hidden');
+    if (el.countdownBadge) el.countdownBadge.classList.remove('is-urgent');
     el.countdownSub.classList.add('hidden');
     el.monitorRecLed.classList.remove('is-live');
   }
@@ -767,6 +774,9 @@
 
   function updateCountdownUI() {
     el.countdownNum.textContent = String(state.countdown);
+    if (el.countdownBadge) {
+      el.countdownBadge.classList.toggle('is-urgent', state.countdown > 0 && state.countdown <= 3);
+    }
     if (state.countdown > 6) {
       el.countdownSub.textContent = `${state.photos.length + 1}번째 사진 · 편하게 포즈를 잡아 주세요`;
     } else if (state.countdown > 3) {
@@ -1011,6 +1021,7 @@
 
     state.photos.push(work.toDataURL('image/jpeg', 0.92));
     el.countdownOverlay.classList.add('hidden');
+    if (el.countdownBadge) el.countdownBadge.classList.remove('is-urgent');
     el.countdownSub.classList.add('hidden');
     renderBottomFilmRow();
     updatePoseGuides();
@@ -2060,6 +2071,25 @@
         enterDemoBooth();
       }
     });
+
+    // 모바일 Stage 3 고정 미리보기 크게 보기 / 작게 고정 토글
+    const previewCol = document.getElementById('paper-preview-column');
+    const btnMobilePreviewToggle = document.getElementById('btn-mobile-preview-toggle');
+    if (previewCol && btnMobilePreviewToggle) {
+      const toggleMobilePreview = () => {
+        const expanded = previewCol.classList.toggle('is-expanded');
+        btnMobilePreviewToggle.textContent = expanded ? '작게 고정' : '크게 보기';
+        btnMobilePreviewToggle.setAttribute('aria-expanded', String(expanded));
+      };
+      btnMobilePreviewToggle.addEventListener('click', toggleMobilePreview);
+      if (el.cardPreviewCanvas) {
+        el.cardPreviewCanvas.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 820px)').matches) {
+            toggleMobilePreview();
+          }
+        });
+      }
+    }
   }
 
   /* ========================================================================
