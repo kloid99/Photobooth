@@ -1763,14 +1763,38 @@ input:focus-visible {
     margin-top: 4px;
   }
 
+  /* 모바일에서 일시정지(왼쪽) · 지금 바로 찍기(오른쪽) 순서로 배치 */
+  #btn-pause-shoot {
+    order: 1;
+  }
+
+  #btn-snap-now {
+    order: 2;
+  }
+
+  #btn-finish-to-pick {
+    order: 3;
+  }
+
+  /* 모바일에서 pose 1/8은 촬영 칸 위 왼쪽, 필터 칩들은 하단에 유지 */
   .studio-side-left {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 4px;
+    display: contents;
+  }
+
+  .pose-counter-box {
+    order: 0;
+    justify-self: start;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: -10px;
+    padding-left: 4px;
   }
 
   .studio-tool-stack {
+    order: 3;
+    width: 100%;
     justify-content: flex-start;
+    margin-top: 4px;
   }
 
   .bottom-film-bar {

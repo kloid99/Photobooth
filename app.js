@@ -2138,7 +2138,7 @@
     status: '#countdown-sub',
     nextPose: '.next-pose-card',
     actions: '.studio-action-stack',
-    filters: '.studio-side-left',
+    filters: '.studio-tool-stack',
     filmBar: '.bottom-film-bar',
     // 1. 입장 화면
     topCamera: '.booth-top-camera',
