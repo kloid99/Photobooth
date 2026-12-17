@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4c7ba0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Photobooth — 크리스마스 포토부스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-frost-knit">
+  <!-- 은은하게 내리는 눈 캔버스 -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       STAGE 1: 입장 화면 — 서리 푸른빛 겨울 배경 + 빈티지 포토부스 & 즉석카메라
+       ====================================================================== -->
+  <main id="stage-entrance" class="stage is-active" aria-label="포토부스 입장 화면">
+    <div class="entrance-scene">
+      <!-- 상단 크림 & 블랙 즉석카메라 (흰 테두리 인화 사진이 살짝 빠져나온 연출) -->
+      <div class="booth-top-camera" aria-label="크림색과 검은색 즉석카메라와 살짝 빠져나온 흰 테두리 사진">
+        <div class="mini-instant-cam">
+          <div class="mic-top">
+            <span class="mic-flash"></span>
+            <span class="mic-stripe"><i></i><i></i><i></i></span>
+            <span class="mic-finder"></span>
+          </div>
+          <div class="mic-bottom">
+            <span class="mic-slot"></span>
+          </div>
+          <div class="mic-lens">
+            <span class="mic-lens-glass"></span>
+          </div>
+          <!-- 살짝 빠져나와 있는 흰 테두리 인화 사진 -->
+          <div class="mic-peeking-photo" aria-hidden="true">
+            <div class="mic-photo-inner">
+              <span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 빈티지 우드 포토부스 본체 -->
+      <section class="wood-booth" aria-labelledby="booth-sign-title">
+        <!-- 상단 간판 -->
+        <div class="booth-sign-plate">
+          <h1 id="booth-sign-title" class="booth-script-title">Photobooth</h1>
+        </div>
+
+        <!-- 마키 전구 줄 -->
+        <div class="booth-marquee-lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- 부스 본문: 좌측 4컷 샘플 스트립 + 우측 붉은 벨벳 커튼 입장구 -->
+        <div class="booth-body-grid">
+          <!-- 좌측: 2×6 흰 테두리 4컷 예시 스트립 -->
+          <aside class="booth-sample-column" aria-label="4컷 인화 예시">
+            <div class="sample-strip-window">
+              <div class="sample-strip-paper">
+                <div class="sample-cut cut-1">
+                  <svg viewBox="0 0 120 84" aria-hidden="true">
+                    <rect width="120" height="84" fill="#d9e4ec"/>
+                    <circle cx="60" cy="34" r="16" fill="#2c3e4c" opacity="0.22"/>
+                    <path d="M32,84 C36,56 84,56 88,84 Z" fill="#2c3e4c" opacity="0.24"/>
+                    <path d="M44,24 L60,8 L76,24 Z" fill="#9c222d"/>
+                    <circle cx="60" cy="8" r="4" fill="#fff"/>
+                    <rect x="42" y="23" width="36" height="5" rx="2.5" fill="#fff"/>
+                  </svg>
+                </div>
+                <div class="sample-cut cut-2">
+                  <svg viewBox="0 0 120 84" aria-hidden="true">
+                    <rect width="120" height="84" fill="#cfdde8"/>
+                    <circle cx="60" cy="36" r="16" fill="#2c3e4c" opacity="0.22"/>
+                    <path d="M32,84 C36,58 84,58 88,84 Z" fill="#2c3e4c" opacity="0.24"/>
+                    <circle cx="46" cy="54" r="6" fill="#fff" opacity="0.8"/>
+                    <circle cx="74" cy="54" r="6" fill="#fff" opacity="0.8"/>
+                  </svg>
+                </div>
+                <div class="sample-cut cut-3">
+                  <svg viewBox="0 0 120 84" aria-hidden="true">
+                    <rect width="120" height="84" fill="#d6e2eb"/>
+                    <circle cx="52" cy="36" r="15" fill="#2c3e4c" opacity="0.22"/>
+                    <path d="M26,84 C30,58 74,58 78,84 Z" fill="#2c3e4c" opacity="0.24"/>
+                    <text x="86" y="48" font-size="22" text-anchor="middle" fill="#2c3e4c" opacity="0.55">❄</text>
+                  </svg>
+                </div>
+                <div class="sample-cut cut-4">
+                  <svg viewBox="0 0 120 84" aria-hidden="true">
+                    <rect width="120" height="84" fill="#c9d8e4"/>
+                    <circle cx="60" cy="36" r="16" fill="#2c3e4c" opacity="0.22"/>
+                    <path d="M32,84 C36,58 84,58 88,84 Z" fill="#2c3e4c" opacity="0.24"/>
+                    <text x="60" y="72" font-size="11" font-family="serif" text-anchor="middle" fill="#2c3e4c" opacity="0.65">Merry</text>
+                  </svg>
+                </div>
+                <div class="sample-strip-foot">Merry Christmas</div>
+              </div>
+            </div>
+            <div class="sample-caption">
+              <strong>8 poses</strong>
+              <span>1~4컷 예시</span>
+            </div>
+          </aside>
+
+          <!-- 우측: 붉은 벨벳 커튼 & 들어가기 버튼 -->
+          <div class="booth-curtain-door" id="curtain-door">
+            <div class="curtain-rod" aria-hidden="true"></div>
+            <div class="curtain-interior" aria-hidden="true"></div>
+
+            <!-- 좌/우 커튼 패널 (입장 클릭 시 양옆으로 열림) -->
+            <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+            <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+
+            <!-- 입장 버튼 -->
+            <div class="curtain-cta-wrap" id="curtain-cta-wrap">
+              <button type="button" class="btn-enter-booth" id="btn-enter-booth">
+                Hello
+              </button>
+            </div>
+
+            <!-- 하단 클래식 체커보드 바닥 -->
+            <div class="booth-checker-floor" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 부스 하단 보조 입장 옵션 -->
+      <div class="entrance-footer-links">
+        <label class="pill-link-btn">
+          <span aria-hidden="true">↑</span> 카메라 없이 사진 올려서 만들기
+          <input type="file" id="input-upload-photos" accept="image/*" multiple hidden />
+        </label>
+        <button type="button" class="pill-link-btn" id="btn-enter-demo">
+          웹캠 없이 체험 부스 들어가기
+        </button>
+      </div>
+      <p class="entrance-note" id="entrance-status-note">
+        부스에 입장하면 카메라를 준비한 뒤 1장당 10초씩 총 8장을 촬영합니다.
+      </p>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       STAGE 2: 부스 내부 — 촬영 준비 & 1장당 10초 8컷 촬영 + 하단 1열 필름
+       ====================================================================== -->
+  <section id="stage-studio" class="stage" aria-label="포토부스 촬영 화면">
+    <div class="studio-wrapper">
+      <!-- 상단 현재 포즈 타이틀 -->
+      <header class="pose-header">
+        <h2 class="pose-en-title" id="pose-en-title">ready to smile</h2>
+        <p class="pose-ko-desc" id="pose-ko-desc">
+          준비가 되면 촬영을 시작해 주세요 (1장당 10초)
+        </p>
+      </header>
+
+      <!-- 중앙 와이드 부스 본문: 좌측 컷 카운터 | 중앙 크림 베젤 모니터 | 우측 가이드/버튼 -->
+      <div class="studio-main-row">
+        <!-- 좌측: 현재 컷 번호 & 카메라 필터 -->
+        <aside class="studio-side-left">
+          <div class="pose-counter-box">
+            <span class="pose-counter-label">pose</span>
+            <div class="pose-counter-fraction">
+              <strong id="studio-shot-now">1</strong><span>/8</span>
+            </div>
+          </div>
+
+          <div class="studio-tool-stack">
+            <span class="mini-label">필터</span>
+            <button type="button" class="wood-chip is-active" data-filter="none">원본 컬러</button>
+            <button type="button" class="wood-chip" data-filter="bw-soft">크리스마스 흑백</button>
+            <button type="button" class="wood-chip" data-filter="frost-film">서리 필름</button>
+            <button type="button" class="wood-chip" data-filter="warm-holiday">따뜻한 노엘</button>
+            <span class="mini-label beauty-label">피부 보정</span>
+            <button type="button" class="wood-chip is-active" id="btn-beauty-toggle" data-beauty="soft" aria-pressed="true">피부 보정 · 약하게</button>
+            <button type="button" class="wood-chip is-active" id="btn-mirror-toggle" aria-pressed="true">좌우 반전 켜짐</button>
+            <button type="button" class="wood-chip hidden" id="btn-switch-camera">전면/후면 전환</button>
+          </div>
+        </aside>
+
+        <!-- 중앙: 크림색 라운드 베젤 모니터 + 하단 상태 문구 -->
+        <div class="studio-monitor-col">
+          <div class="cream-monitor-bezel">
+            <div class="monitor-top-sensors" aria-hidden="true">
+              <span class="monitor-cam-dot"></span>
+              <span class="monitor-rec-led" id="monitor-rec-led"></span>
+            </div>
+
+            <div class="monitor-screen">
+              <video id="webcam-video" autoplay playsinline muted class="is-mirrored"></video>
+              <canvas id="beauty-live-canvas" class="hidden"></canvas>
+              <canvas id="demo-canvas" class="hidden"></canvas>
+
+              <!-- 플래시 오버레이 -->
+              <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+              <!-- 촬영 전 준비 오버레이 -->
+              <div id="ready-overlay" class="ready-overlay">
+                <p class="ready-overlay-text" id="ready-overlay-text">
+                  1장당 10초 동안 포즈를 취하며<br />총 8장의 사진을 촬영합니다.
+                </p>
+                <button type="button" class="btn-start-shooting" id="btn-start-shooting">
+                  촬영 준비 완료 · 시작하기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 촬영 화면 테두리 바로 아래 안내 문구 -->
+          <p class="countdown-sub hidden" id="countdown-sub" aria-live="polite">포즈를 취해 주세요</p>
+        </div>
+
+        <!-- 우측: 카운트다운 초 시계 + 다음 포즈 카드 & 촬영 조작 -->
+        <aside class="studio-side-right">
+          <div id="countdown-overlay" class="countdown-side-wrap hidden" aria-live="assertive">
+            <div class="countdown-badge">
+              <span class="countdown-num" id="countdown-num">10</span>
+              <span class="countdown-sec">sec</span>
+            </div>
+          </div>
+
+          <div class="next-pose-card">
+            <span class="next-pose-kicker">다음 포즈 가이드</span>
+            <div class="next-pose-icon" id="next-pose-icon" aria-hidden="true">❄</div>
+            <strong class="next-pose-title" id="next-pose-title"></strong>
+            <p class="next-pose-tip" id="next-pose-tip">입가에 손을 모아 비밀 속삭이기</p>
+          </div>
+
+          <div class="studio-action-stack">
+            <button type="button" class="btn-booth-action hidden" id="btn-snap-now">
+              지금 바로 찍기
+            </button>
+            <button type="button" class="btn-booth-secondary hidden" id="btn-pause-shoot">
+              일시정지
+            </button>
+            <button type="button" class="btn-booth-primary hidden" id="btn-finish-to-pick">
+              4장 고르러 가기 →
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 하단 1열 필름 스트립 (8장의 찍은 사진을 밑에 작게 1열로 나열) -->
+      <div class="bottom-film-bar" aria-label="촬영된 8장의 사진 목록">
+        <div class="film-strip-row" id="bottom-film-row">
+          <!-- JS로 8칸 1열 렌더링 -->
+        </div>
+
+        <div class="bottom-nav-controls">
+          <button type="button" class="pill-dark-btn" id="btn-exit-booth">← 부스 밖으로</button>
+          <button type="button" class="pill-dark-btn" id="btn-reset-shots">↺ 처음부터 다시 찍기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STAGE 3: 4장 고르기 & 배경지·테마·메시지 꾸미기 (크림 니트 테이블)
+       ====================================================================== -->
+  <section id="stage-paper" class="stage" aria-label="4컷 선택 및 크리스마스 카드 꾸미기">
+    <div class="paper-studio-layout">
+      <!-- 왼쪽: 2×6인치(51×152mm) 4컷 크리스마스 카드 실제 미리보기 -->
+      <div class="paper-preview-column">
+        <div class="preview-card-stage">
+          <canvas id="card-preview-canvas" width="600" height="1800" aria-label="2×6인치 크리스마스 포토카드 미리보기"></canvas>
+        </div>
+        <div class="preview-spec-caption">
+          <span>2×6 inch (51×152mm · 600×1800px)</span>
+        </div>
+      </div>
+
+      <!-- 오른쪽: Pick your photos & Pick your paper 컨트롤 -->
+      <div class="paper-controls-column">
+        <!-- 1. 찍은 8장 중 4장 고르기 -->
+        <section class="paper-section" aria-labelledby="pick-photos-heading">
+          <div class="section-heading-row">
+            <div>
+              <p class="script-kicker">Pick your photos</p>
+              <h2 id="pick-photos-heading" class="paper-title">사진 4장 고르기</h2>
+            </div>
+            <span class="pick-count-tag" id="pick-count-tag">4 / 4 선택됨</span>
+          </div>
+          <p class="paper-desc">마음에 드는 4장을 골라주세요.</p>
+
+          <div class="pick-strip-grid" id="pick-strip-grid">
+            <!-- JS로 8장 썸네일 렌더링 -->
+          </div>
+        </section>
+
+        <!-- 2. 배경지(프레임 테마 & 색상) 고르기 -->
+        <section class="paper-section" aria-labelledby="pick-paper-heading">
+          <p class="script-kicker">Pick your paper</p>
+          <h2 id="pick-paper-heading" class="paper-title">배경지 · 테마 고르기</h2>
+          <p class="paper-desc">마음에 드는 크리스마스 배경지와 색상을 골라 주세요.</p>
+
+          <div class="paper-swatch-grid" role="radiogroup" aria-label="크리스마스 카드 배경지 패턴">
+            <button type="button" class="paper-swatch is-selected" data-theme="nordic-knit" role="radio" aria-checked="true" title="크리스마스 니트">
+              <span class="swatch-preview sw-nordic-knit"></span>
+              <span class="swatch-name">노르딕 니트</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="frost-dot" role="radio" aria-checked="false" title="서리 화이트 도트">
+              <span class="swatch-preview sw-frost-dot"></span>
+              <span class="swatch-name">서리 화이트</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="deep-burgundy" role="radio" aria-checked="false" title="딥 버건디">
+              <span class="swatch-preview sw-deep-burgundy"></span>
+              <span class="swatch-name">딥 버건디</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="midnight-dot" role="radio" aria-checked="false" title="미드나잇 스노우">
+              <span class="swatch-preview sw-midnight-dot"></span>
+              <span class="swatch-name">미드나잇 눈꽃</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="candy-stripe" role="radio" aria-checked="false" title="캔디 스트라이프">
+              <span class="swatch-preview sw-candy-stripe"></span>
+              <span class="swatch-name">캔디 스트라이프</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="linen-cream" role="radio" aria-checked="false" title="린넨 크림">
+              <span class="swatch-preview sw-linen-cream"></span>
+              <span class="swatch-name">린넨 크림</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="silver-sparkle" role="radio" aria-checked="false" title="실버 스타글로우">
+              <span class="swatch-preview sw-silver-sparkle"></span>
+              <span class="swatch-name">실버 스타글로우</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="holiday-ticket" role="radio" aria-checked="false" title="크리스마스 티켓">
+              <span class="swatch-preview sw-holiday-ticket"></span>
+              <span class="swatch-name">크리스마스 티켓</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="carol-ticket" role="radio" aria-checked="false" title="캐롤 콘서트">
+              <span class="swatch-preview sw-carol-ticket"></span>
+              <span class="swatch-name">캐롤 콘서트</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="santa-airmail" role="radio" aria-checked="false" title="산타 에어메일">
+              <span class="swatch-preview sw-santa-airmail"></span>
+              <span class="swatch-name">산타 에어메일</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="pine-gold" role="radio" aria-checked="false" title="파인 골드">
+              <span class="swatch-preview sw-pine-gold"></span>
+              <span class="swatch-name">파인 골드</span>
+            </button>
+            <button type="button" class="paper-swatch" data-theme="vintage-film" role="radio" aria-checked="false" title="빈티지 필름">
+              <span class="swatch-preview sw-vintage-film"></span>
+              <span class="swatch-name">빈티지 필름</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. 사진 톤 & 크리스마스 메시지 입력 -->
+        <section class="paper-section" aria-labelledby="card-memo-heading">
+          <h3 id="card-memo-heading" class="paper-subtitle">메시지 &amp; 메모</h3>
+
+          <div class="tone-pill-row" role="group" aria-label="인화 사진 색감">
+            <button type="button" class="tone-pill is-selected" data-tone="original">촬영 원본</button>
+            <button type="button" class="tone-pill" data-tone="bw">클래식 흑백</button>
+            <button type="button" class="tone-pill" data-tone="frost">서리 블루톤</button>
+          </div>
+
+          <div class="memo-inputs">
+            <input
+              type="text"
+              id="input-card-line1"
+              class="paper-pill-input"
+              maxlength="36"
+              value="Merry Christmas"
+              placeholder="1번 줄 문구 (예: Merry Christmas)"
+              aria-label="크리스마스 카드 첫 번째 문구"
+            />
+            <input
+              type="text"
+              id="input-card-line2"
+              class="paper-pill-input"
+              maxlength="42"
+              value="따뜻하고 포근한 겨울 보내세요 · 2026.12.25"
+              placeholder="날짜·한 줄 메모 (선택, 예: 2026.12.25)"
+              aria-label="크리스마스 카드 두 번째 메모 및 날짜"
+            />
+          </div>
+        </section>
+
+        <!-- 4. 저장 및 다시 찍기 -->
+        <div class="paper-action-footer">
+          <button type="button" class="btn-save-card" id="btn-download-card">
+            <span aria-hidden="true">↓</span> 사진 저장하기
+          </button>
+          <button type="button" class="btn-share-card hidden" id="btn-share-card">
+            ↗ 앨범 저장 · 공유하기
+          </button>
+          <button type="button" class="btn-retake-link" id="btn-retake-8poses">
+            ↺ 8포즈 다시 찍기
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 숨겨진 캡처용 작업 캔버스 -->
+  <canvas id="work-canvas" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       디자인 편집 모드 (플로팅 버튼 + 실시간 커스터마이저 패널)
+       ====================================================================== -->
+  <button type="button" class="design-editor-fab hidden" id="btn-design-editor" aria-expanded="false" aria-controls="design-editor-drawer">
+    <span aria-hidden="true">🎨</span> 편집
+  </button>
+
+  <aside id="design-editor-drawer" class="design-editor-drawer hidden" aria-label="디자인 편집 모드">
+    <div class="de-header">
+      <div class="de-title-wrap">
+        <strong>디자인 편집 모드</strong>
+        <span>PC · 모바일을 따로 보며 조절할 수 있어요</span>
+      </div>
+      <button type="button" class="de-close-btn" id="btn-de-close" aria-label="편집 모드 닫기">✕</button>
+    </div>
+
+    <div class="de-body">
+      <!-- 0. 기기 보기 전환 (PC vs 모바일 390px) -->
+      <div class="de-group">
+        <span class="de-label">편집 대상 기기 (실시간 미리보기)</span>
+        <div class="de-seg-row de-seg-2">
+          <button type="button" class="de-seg-btn is-active" data-de-device="pc">💻 PC 버전</button>
+          <button type="button" class="de-seg-btn" data-de-device="mobile">📱 모바일 (390px)</button>
+        </div>
+      </div>
+
+      <!-- 1. 화면 미리보기 전환 -->
+      <div class="de-group">
+        <span class="de-label">화면 전환 (미리보기)</span>
+        <div class="de-seg-row">
+          <button type="button" class="de-seg-btn" data-de-stage="entrance">1. 입장</button>
+          <button type="button" class="de-seg-btn" data-de-stage="studio">2. 촬영</button>
+          <button type="button" class="de-seg-btn" data-de-stage="paper">3. 꾸미기</button>
+        </div>
+      </div>
+
+      <!-- 2. 기기별 버튼·카운트다운 배치 & 크기 (PC / 모바일 각각 저장) -->
+      <div class="de-group de-device-card">
+        <span class="de-label" id="de-device-section-label">💻 PC 전용 배치 · 크기</span>
+        <div class="de-seg-row" id="de-layout-pc-row">
+          <button type="button" class="de-seg-btn is-active" data-de-pc-layout="right">오른쪽 포즈 위</button>
+          <button type="button" class="de-seg-btn" data-de-pc-layout="left">왼쪽 필터 위</button>
+          <button type="button" class="de-seg-btn" data-de-pc-layout="top">모니터 상단</button>
+        </div>
+        <div class="de-seg-row hidden" id="de-layout-mobile-row">
+          <button type="button" class="de-seg-btn is-active" data-de-mobile-layout="side">포즈 카드 옆</button>
+          <button type="button" class="de-seg-btn" data-de-mobile-layout="center">중앙 상단</button>
+          <button type="button" class="de-seg-btn" data-de-mobile-layout="actions-first">버튼 먼저</button>
+        </div>
+        <div class="de-slider-stack">
+          <label class="de-slider-row">
+            <div class="de-slider-head">
+              <span>글자 크기</span>
+              <output id="de-val-scale">100%</output>
+            </div>
+            <input type="range" id="de-range-scale" min="85" max="120" step="1" value="100" />
+          </label>
+          <label class="de-slider-row">
+            <div class="de-slider-head">
+              <span>모서리 둥글기</span>
+              <output id="de-val-radius">24px</output>
+            </div>
+            <input type="range" id="de-range-radius" min="6" max="38" step="2" value="24" />
+          </label>
+          <label class="de-slider-row">
+            <div class="de-slider-head">
+              <span>초 시계 크기</span>
+              <output id="de-val-timer">68px</output>
+            </div>
+            <input type="range" id="de-range-timer" min="46" max="108" step="2" value="68" />
+          </label>
+        </div>
+
+        <!-- 도형 모양 선택 -->
+        <span class="de-sub-label">초 시계 도형 모양</span>
+        <div class="de-seg-row de-seg-4">
+          <button type="button" class="de-seg-btn is-active" data-de-timer-shape="circle">원형</button>
+          <button type="button" class="de-seg-btn" data-de-timer-shape="rounded">둥근사각</button>
+          <button type="button" class="de-seg-btn" data-de-timer-shape="square">각진사각</button>
+          <button type="button" class="de-seg-btn" data-de-timer-shape="pill">알약형</button>
+        </div>
+
+        <span class="de-sub-label">버튼 · 배지 모양</span>
+        <div class="de-seg-row">
+          <button type="button" class="de-seg-btn is-active" data-de-btn-shape="pill">알약형</button>
+          <button type="button" class="de-seg-btn" data-de-btn-shape="rounded">둥근사각</button>
+          <button type="button" class="de-seg-btn" data-de-btn-shape="square">각진사각</button>
+        </div>
+
+        <!-- 요소 위치 직접 이동 & 화면 위 글자 직접 수정 -->
+        <div class="de-pos-header">
+          <span class="de-sub-label">화면 직접 조작</span>
+          <div class="de-mode-pills">
+            <label class="de-drag-toggle">
+              <input type="checkbox" id="de-text-edit-mode" />
+              <span>✏️ 글 직접 수정</span>
+            </label>
+            <label class="de-drag-toggle">
+              <input type="checkbox" id="de-drag-mode" />
+              <span>✋ 직접 드래그</span>
+            </label>
+          </div>
+        </div>
+        <div class="de-pos-controls">
+          <select id="de-pos-target" class="de-select" aria-label="위치를 이동할 요소 선택">
+            <optgroup label="2. 촬영 화면">
+              <option value="poseHeader">상단 포즈 타이틀 (tell me baby)</option>
+              <option value="monitor">촬영 모니터 프레임</option>
+              <option value="timer" selected>초 시계 (10 sec)</option>
+              <option value="status">안내 문구 (1번째 사진...)</option>
+              <option value="nextPose">다음 포즈 가이드 카드</option>
+              <option value="actions">촬영 버튼 (지금 찍기/일시정지)</option>
+              <option value="filters">좌측 컷번호 · 필터 · 보정</option>
+              <option value="filmBar">하단 8칸 필름 스트립</option>
+            </optgroup>
+            <optgroup label="1. 입장 화면">
+              <option value="topCamera">상단 즉석카메라</option>
+              <option value="signPlate">상단 간판 (Photobooth)</option>
+              <option value="sampleStrip">좌측 4컷 샘플</option>
+              <option value="enterBtn">입장 버튼 (Hello)</option>
+              <option value="entranceLinks">하단 보조 버튼</option>
+              <option value="entranceNote">하단 안내 문구</option>
+            </optgroup>
+            <optgroup label="3. 꾸미기 화면">
+              <option value="cardPreview">좌측 4컷 카드 미리보기</option>
+              <option value="paperControls">우측 테마 · 메시지 영역</option>
+            </optgroup>
+          </select>
+          <button type="button" class="de-mini-reset" id="btn-de-pos-reset" title="선택 요소 위치 초기화">↺</button>
+        </div>
+        <div class="de-slider-stack">
+          <label class="de-slider-row">
+            <div class="de-slider-head">
+              <span>좌우 위치 (X)</span>
+              <output id="de-val-pos-x">0px</output>
+            </div>
+            <input type="range" id="de-range-pos-x" min="-240" max="240" step="2" value="0" />
+          </label>
+          <label class="de-slider-row">
+            <div class="de-slider-head">
+              <span>상하 위치 (Y)</span>
+              <output id="de-val-pos-y">0px</output>
+            </div>
+            <input type="range" id="de-range-pos-y" min="-240" max="240" step="2" value="0" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. 공통 색상 팔레트 -->
+      <div class="de-group">
+        <span class="de-label">공통 색상 커스터마이징</span>
+        <div class="de-color-grid">
+          <label class="de-color-item">
+            <span>포인트(버튼)</span>
+            <input type="color" id="de-color-accent" value="#7e1924" />
+          </label>
+          <label class="de-color-item">
+            <span>부스 우드</span>
+            <input type="color" id="de-color-wood" value="#9e5d27" />
+          </label>
+          <label class="de-color-item">
+            <span>골드 테두리</span>
+            <input type="color" id="de-color-gold" value="#d8b26a" />
+          </label>
+          <label class="de-color-item">
+            <span>베젤 / 페이퍼</span>
+            <input type="color" id="de-color-cream" value="#f3ece0" />
+          </label>
+          <label class="de-color-item">
+            <span>배경 색상</span>
+            <input type="color" id="de-color-bg" value="#4c7ba0" />
+          </label>
+          <label class="de-check-item">
+            <input type="checkbox" id="de-bg-custom" />
+            <span>단색 배경 쓰기</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. 공통 문구 & 효과 -->
+      <div class="de-group">
+        <span class="de-label">공통 문구 · 눈송이 · 글꼴</span>
+        <div class="de-input-stack">
+          <label class="de-field">
+            <span>상단 간판 타이틀</span>
+            <input type="text" id="de-text-title" value="Photobooth" maxlength="24" />
+          </label>
+          <label class="de-field">
+            <span>입장 커튼 버튼</span>
+            <input type="text" id="de-text-enter" value="Hello" maxlength="16" />
+          </label>
+        </div>
+        <label class="de-slider-row">
+          <div class="de-slider-head">
+            <span>눈송이 효과</span>
+            <output id="de-val-snow">100%</output>
+          </div>
+          <input type="range" id="de-range-snow" min="0" max="100" step="10" value="100" />
+        </label>
+        <div class="de-seg-row">
+          <button type="button" class="de-seg-btn is-active" data-de-font="classic">클래식 세리프</button>
+          <button type="button" class="de-seg-btn" data-de-font="clean">모던 고딕</button>
+          <button type="button" class="de-seg-btn" data-de-font="script">필기체 강조</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="de-footer">
+      <button type="button" class="de-btn-secondary" id="btn-de-reset">↺ 기본값 복원</button>
+      <button type="button" class="de-btn-primary" id="btn-de-copy">📋 설정값 복사</button>
+    </div>
+    <p class="de-toast hidden" id="de-toast" role="status"></p>
+  </aside>
+
+  <!-- PC에서 모바일(390px) 실제 화면을 띄워 보며 편집하는 프리뷰 오버레이 -->
+  <div id="de-mobile-preview-wrap" class="de-mobile-preview-wrap hidden" aria-label="모바일 390px 실시간 미리보기">
+    <div class="de-phone-shell">
+      <div class="de-phone-bar">
+        <span>📱 모바일 미리보기 (390 × 780)</span>
+        <button type="button" id="btn-de-exit-mobile" class="de-phone-exit">PC 보기로</button>
+      </div>
+      <iframe id="de-mobile-iframe" title="모바일 포토부스 미리보기"></iframe>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
